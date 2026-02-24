@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-pill { background-color: #006c75; color: white; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar -->
+<aside class="hidden lg:flex w-64 flex-col fixed inset-y-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6 gap-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">layers</span>
+</div>
+<div>
+<h1 class="text-lg font-bold leading-none">Drapora</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Fashion Store</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-medium">Collections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">list</span>
+<span class="font-medium">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-primary/5 rounded-2xl">
+<p class="text-sm font-semibold mb-1 text-primary">Upgrade to Pro</p>
+<p class="text-xs text-slate-500 mb-3">Get early access to exclusive collections.</p>
+<button class="w-full py-2 bg-primary text-white text-xs font-bold rounded-lg uppercase tracking-wider">Learn More</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 z-30 flex items-center justify-between px-8 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4 w-1/3">
+<div class="lg:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</div>
+<div class="relative w-full max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary text-sm" placeholder="Search products..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-primary text-white text-[10px] flex items-center justify-center rounded-full">3</span>
+</button>
+<button class="p-2 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:border-slate-700"></div>
+<div class="flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-primary/20" data-alt="Close up portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5sOw-85ELv0OEfEVJG2YTuLVjDqx1M0crieuLLn6vWdei8x9tQiZ3J2xL60SvNCp4IYOSzVnybxqP9iTPMotSSMQFRCP77cLZAT3vsUtY9BrzWnqm_PFzTDHCSuu4BC21qv1oGR4BR9R48ZI9VmG6rlurbPWZTRR-JqQg21I2eQcNhtsWbgHDQfrbunb1oYTBKIrhTs3NhtwSkFq2fTgL7gCQ09Wxk8WEtF53LlE65n5opQmDbYte4ppyqmu0LepdwAoU09tVbOPM"/>
+<div class="hidden md:block text-left">
+<p class="text-sm font-bold leading-none">Sarah Jenkins</p>
+<p class="text-xs text-slate-500">Gold Member</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Breadcrumbs -->
+<div class="px-8 py-4 flex items-center gap-2 text-sm text-slate-500">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Women</a>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Blouses</a>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-100 font-medium">Elegant Striped Blouse</span>
+</div>
+<!-- Product Detail Section -->
+<section class="px-8 py-6 grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-7xl mx-auto w-full">
+<!-- Left: Product Images -->
+<div class="space-y-4">
+<div class="aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-800">
+<img alt="Product Image Main" class="w-full h-full object-cover" data-alt="Elegant blue and white striped blouse on a mannequin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGveO0vHlixGSTXsjrfcA_X3Unk3Vxn1ngISsGjsTZ8o6OJOU73R9egItnz_z4WIgin1Opbv9x2CK4zR2crg5tvyn9RuO4P7irLaeXYR49LVDD57aymkV0xkOJMkbS44RkooIlfg6NUzopavb3dldcVq86WUmnjVTL_7s2i4azLjC06iZfhWl35bS7PAOqLxBV6uiQ8p-4abuO8AuZZzb-UzZec6SnMJZfD-c36Z94KjDiyzKj-Ts4GiMTVnNwyC-ODrcSsRyt09jV"/>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-square rounded-lg overflow-hidden border-2 border-primary cursor-pointer">
+<img alt="Thumbnail 1" class="w-full h-full object-cover" data-alt="Front view of striped blouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyg1S4CMiVZrWOlAGgObieSPfLCxTOlJSHVQXog_hnNJlEXu6rE8pbI17zpHFTr6r1G-_fOAg70khYr2iq4gST9f8tz25ISikS5k0NE7C5YaspTjyrp_BEhYPderUKyuBe7MM-qzPifiUeT3w3Yme5Z-HgRkSMUidAmssiCl-csznSoGMZeJ9ZEON__aFy99a4bJnm70VwjkJoT9ucW6-2ZWXo3eM-xMCwa5raKDER-DH7amq3CdMcGS6hUU3TbKKIc5db-wiu_lSJ"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Thumbnail 2" class="w-full h-full object-cover" data-alt="Back detail of striped blouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVxTfDuaMP6t15cGCYQsn8jSPVAoPchuf8gJdX-FACEA0-uyZ5Sw2YmDyoBGE8bxhD_PfXfAl88V9ciDUReasml2Fhq_96h6ma0JlCrJy6x57_cPUgOVFKiSSOqlBtlY64MH9XZs6LilpknZ2NgCQK7O5dZexm3SiMkpNGXs-mrujvIjxB3oQuL50VojYgGmJT4sIeMn8OShKBxBVMyWRYyN34dF3djlVSVGooHxF0DDG7ERtDuBF_XZ0ao5JBJ8FRSDuKsQCPk7uX"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Thumbnail 3" class="w-full h-full object-cover" data-alt="Cuff detail of striped blouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5IJkRr1-G1cXahZ_qxbktbHTZCy_gnPK4AnamdENcoRIw4lFOdJeysakYihOHJDI8hyyb31foOUaWNpNO0IW-YkG13bQyqkgtZAJhpzdjk7GWs1-VfYeRRr3N2PJouybVEwXBFsRcCzuA84QV0St09PJvwJTEPTd3nhlD2c7pjMb_qX4LkRxNaI6Jh9Bk6Sc040etOPW-_h9s4g6AxsGjKo-evksKS4g6K1dY5Fl3HFtO1lkuc2ov_fYPvqSAR_vfjWQKg0ZwfhE4"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
+<img alt="Thumbnail 4" class="w-full h-full object-cover" data-alt="Lifestyle shot of blouse being worn" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJVqCNaxyVO8jUkjI4gtgZTY9BPqRamY6YCG1NemM0VUK7MBchnL7yEWn8Cd8ikLpLP7UhOKXu-AFhPl1Km1kTJfQ3OuF104--753pry97BNANSZB12Oc-udhXeUsaqKx6kHFOS7TJe9NRQdrip3DNaVrMHORj2rlZ2AtlpAGCtDzT3y1Z-ANjN-hBE5W1kOivzttG1Axqfth6gJ3rfTLo_nbgvaQz4U_qfkeKUOnG66OzPQvPzWU4-eNqx48a1GMR__OvaWQiRUA1"/>
+</div>
+</div>
+</div>
+<!-- Right: Product Info -->
+<div class="flex flex-col gap-8">
+<div>
+<span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-3 tracking-wide uppercase">New Arrival</span>
+<h1 class="text-4xl font-black tracking-tight mb-2">Elegant Striped Blouse</h1>
+<div class="flex items-center gap-4">
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined fill-1">star</span>
+<span class="material-symbols-outlined">star_half</span>
+</div>
+<span class="text-sm text-slate-500 font-medium">4.8 (124 reviews)</span>
+</div>
+</div>
+<div class="text-3xl font-bold text-primary">$59.99</div>
+<div class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Description</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        A timeless piece designed for the modern woman. This Elegant Striped Blouse features a breathable cotton-blend fabric with classic vertical stripes that elongate the silhouette. The subtle mandarin collar and mother-of-pearl buttons add a touch of sophistication suitable for both office wear and weekend brunch.
+                    </p>
+</div>
+<!-- Size Selector -->
+<div class="space-y-4">
+<div class="flex justify-between">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Select Size</h3>
+<button class="text-xs text-primary font-bold underline">Size Guide</button>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-bold hover:border-primary transition-colors">XS</button>
+<button class="px-6 py-2 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-bold hover:border-primary transition-colors">S</button>
+<button class="px-6 py-2 border-2 border-primary bg-primary/10 text-primary rounded-xl font-bold">M</button>
+<button class="px-6 py-2 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-bold hover:border-primary transition-colors">L</button>
+<button class="px-6 py-2 border-2 border-slate-200 dark:border-slate-700 rounded-xl font-bold hover:border-primary transition-colors">XL</button>
+</div>
+</div>
+<!-- Color Swatches -->
+<div class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Colors</h3>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-[#006c75] ring-2 ring-offset-4 ring-primary"></button>
+<button class="w-10 h-10 rounded-full bg-[#e5e7eb] border border-slate-300"></button>
+<button class="w-10 h-10 rounded-full bg-[#1e293b]"></button>
+<button class="w-10 h-10 rounded-full bg-[#fce7f3]"></button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="flex-1 py-4 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Add to Cart
+                    </button>
+<button class="flex-1 py-4 bg-slate-900 dark:bg-white dark:text-slate-900 text-white rounded-xl font-bold transition-all">
+                        Buy Now
+                    </button>
+</div>
+<div class="flex items-center gap-6 pt-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+                        Free Shipping
+                    </div>
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span class="material-symbols-outlined text-primary">replay</span>
+                        30-Day Returns
+                    </div>
+</div>
+</div>
+</section>
+<!-- Related Products -->
+<section class="px-8 py-16 bg-white dark:bg-slate-900/50 mt-12">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-3xl font-black">Complete the Look</h2>
+<p class="text-slate-500">Items that pair perfectly with your selection.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-1">
+                        View All
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4 relative">
+<img alt="Related Item 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High waisted tailored trousers in navy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWb1zZbliKrkbZ1UfbOKG0vFpJunKqjC98P4KRbm8VugUQC5pofer5-8Ofw9IJJXj-fv81lJDelSLnTYYFCrljRgBPn2zDeoXqVxTJGhd9HegXo0A8CcQdeqczfS7hpl3Tgk29uCW3VV2rFMd0uSLanJO9xWNoopKLtaxrw5ip_YKBZ17m2sjvC5fY0seFH7TbfcBz5109P3ShCmu5i_6B43_3ms03t-BTD5ExAUNpFtj5T4aFIqXR1FXXB-oCLrBMARhF1zqoXgS7"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-slate-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<h3 class="font-bold text-lg mb-1">Tailored Navy Trousers</h3>
+<p class="text-slate-500 text-sm mb-2">Bottoms</p>
+<p class="font-bold text-primary">$75.00</p>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4 relative">
+<img alt="Related Item 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Leather handbag in tan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBScs5u60_2TmMWwhhmScVgJEVG4EPV8zWB_nSyhwkr4uxfg9ANwESFYWHxZEi2sS4diu8Dk2hY_VWFGIXD0KOdMyiJOuPufhiTeqdrtqYBKi09EJmmpHREjUVJxfU7Db6RTlLPo2-1YlXIEn7etiHqwtII5yfnv1-vglxSOL0pe7TDu7f6wksYfkn4kxgXCwF-T8Hwqu_L0z7WKM3JdB9KKgLFFg36zgNKKtFRKXRRBwsCnctz9fKvFVNAJSEQ5-j9HnI7bWJKva5g"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-slate-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<h3 class="font-bold text-lg mb-1">Tan Leather Tote</h3>
+<p class="text-slate-500 text-sm mb-2">Accessories</p>
+<p class="font-bold text-primary">$120.00</p>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4 relative">
+<img alt="Related Item 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Silk neck scarf with floral print" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-9sbz5G7pqGrIPKzjSa5GSbAxiDrE2gdUiC7HD61W3O-i_mjlOx4yUe1oRBHmdhBlDpJTdzgSrFLd84bRzB3JOE2KvwVAVod0kWrNUjn-yJtbY7rPWnjVfhtvNqPwr6xjPJO4ajEVJ-yTY_2OIb2OtxVixA2WrgB305sbqa2kNHZIltIjKMeKkW_W9V3u8Bs2FLFVuCWjtlheV0MvOnGdh7tfAgbUkd6NFPmZvc20kz-MjYyPTECI3YuNJgB5oAZWwIIzhvz2_qwR"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-slate-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<h3 class="font-bold text-lg mb-1">Floral Silk Scarf</h3>
+<p class="text-slate-500 text-sm mb-2">Accessories</p>
+<p class="font-bold text-primary">$35.00</p>
+</div>
+<!-- Related Item 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-4 relative">
+<img alt="Related Item 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist gold hoop earrings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkQOL7vHaKoqroknYknj9nvetcSCvmyiNdPA4X1K0bF3nyrSaO7b8ZUMlCAxYYpZii4OgdJ-WrhmZ0WF1X48qJ865sx9-NTAdIsgrhYuCYQvQ022ToSf7HdV0mKs_oCcB8nL55uhX-JecwpMDGFQZlUS1CGO_TPcqDrGsXCLaEpvqCBYTbga78vVNkm6r8td7dHYViDFpEOmVoW7PPIj55XG-Yj-9-TIbXGbI7d425PB3ik4Xi5Qc1XvRKans1HWnhk5PXXZJmTeC6"/>
+<button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center text-slate-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<h3 class="font-bold text-lg mb-1">Gold Hoop Set</h3>
+<p class="text-slate-500 text-sm mb-2">Jewelry</p>
+<p class="font-bold text-primary">$45.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-auto px-8 py-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-500 text-sm">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="font-bold text-slate-900 dark:text-slate-100">Drapora</span>
+<span>© 2024. All rights reserved.</span>
+</div>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined">public</span>
+<span class="material-symbols-outlined">mail</span>
+</div>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

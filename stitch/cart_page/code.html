@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Drapora Fashion POS - Cart Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-white dark:bg-slate-900 border-r border-primary/10 flex flex-col justify-between p-6">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined text-2xl">app_registration</span>
+</div>
+<div>
+<h2 class="text-xl font-black tracking-tight text-primary">DRAPORA</h2>
+<p class="text-xs text-primary/60 font-medium">FASHION POS v2.0</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary">dashboard</span>
+<span class="font-medium text-slate-600 group-hover:text-primary">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary">inventory_2</span>
+<span class="font-medium text-slate-600 group-hover:text-primary">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary">sell</span>
+<span class="font-medium text-slate-600 group-hover:text-primary">Sales History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-medium">Active Cart</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary">group</span>
+<span class="font-medium text-slate-600 group-hover:text-primary">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-primary/5 transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-primary">settings</span>
+<span class="font-medium text-slate-600 group-hover:text-primary">Settings</span>
+</a>
+</nav>
+</div>
+<div class="bg-primary/5 p-4 rounded-xl">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Rivera</p>
+<p class="text-xs text-slate-500">Store Manager</p>
+</div>
+</div>
+<button class="w-full py-2 flex items-center justify-center gap-2 text-primary hover:bg-primary/10 rounded-lg transition-all text-sm font-bold">
+<span class="material-symbols-outlined text-sm">logout</span> Sign Out
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Navbar -->
+<header class="h-20 bg-white dark:bg-slate-900 border-b border-primary/5 px-8 flex items-center justify-between">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-background-light dark:bg-slate-800 border-none rounded-xl pl-11 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search products, orders, or customers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-background-light dark:bg-slate-800 text-slate-600 hover:bg-primary/10 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="h-8 w-[1px] bg-primary/10"></div>
+<div class="flex items-center gap-3">
+<p class="text-sm font-medium text-slate-500">Terminal #01</p>
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-auto p-8 flex gap-8">
+<!-- Cart Items Section -->
+<div class="flex-1 space-y-6">
+<div class="flex items-end justify-between">
+<div>
+<h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Active Cart</h1>
+<p class="text-slate-500 mt-1">Review items before completing the transaction</p>
+</div>
+<button class="flex items-center gap-2 text-sm font-bold text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-lg">delete_sweep</span>
+                            Clear Cart
+                        </button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-primary/5 overflow-hidden shadow-sm">
+<table class="w-full text-left">
+<thead class="bg-background-light/50 dark:bg-slate-800/50 border-b border-primary/5">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400">Product</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400">Price</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400">Quantity</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400">Subtotal</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-400 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Item 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-20 h-24 bg-background-light dark:bg-slate-800 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Model wearing premium wool jacket" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9mjJr_BXUiLxi6e21WbRscW6tDXk-4v-doaMHvGrmMoZuT1BblRL84rY_TLnlyaHdtXvW4ZXITBRiTsUnB73RTzTJ0ahkH1p9oTa4MrJMKoLXAG5zOzvcXvYa3JspduLDWUnbm2j4dGoIOv_31jlFbu_wyaqG7P0NOfgwDenerVfWZ7DU5jJOfWZpSGwYAPJKOGX-25a_xKXvn3vGBCuur3K5OUxFPJfNOql8nalKSVdT1m5cELpuCb-WQkLm9w8OrtVyhIkzWR0g"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Premium Wool Overcoat</p>
+<p class="text-sm text-slate-500">Size: L | Color: Camel</p>
+<p class="text-xs text-primary font-medium mt-1">SKU: DR-90210-L</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-medium text-slate-600">$249.00</td>
+<td class="px-6 py-5">
+<div class="flex items-center border border-primary/10 rounded-lg w-fit bg-background-light/50 overflow-hidden">
+<button class="p-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="px-4 font-bold text-sm">1</span>
+<button class="p-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">$249.00</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-20 h-24 bg-background-light dark:bg-slate-800 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Classic indigo denim jeans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANZt_NzBpMDgzdQSyvHhecvR42d0e_DKVUxmIo_NHCQ027BIS0x4UBSUrAHUAe2-tdn204XcV6rFUHcaQohQ0TiANavFc5FEsQm0bhlBoV8z4Ng0uh-qPie5AwDotaM-snqelVK6mkrdbc0qdtQWmOZ_eHSah3LDb9BZLjejHZ9YhmAqvJzhHslKGfOjxaCFAFvuye8OQdiScL8dNvr5dFLGmqY5AMV3ENTnb2mne5R8UrhhjObL2AvNLT5vcwYg66iEPR0DZgNHad"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Raw Selvedge Denim</p>
+<p class="text-sm text-slate-500">Size: 32/32 | Color: Indigo</p>
+<p class="text-xs text-primary font-medium mt-1">SKU: DR-11043-M</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-medium text-slate-600">$120.00</td>
+<td class="px-6 py-5">
+<div class="flex items-center border border-primary/10 rounded-lg w-fit bg-background-light/50 overflow-hidden">
+<button class="p-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="px-4 font-bold text-sm">2</span>
+<button class="p-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">$240.00</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-20 h-24 bg-background-light dark:bg-slate-800 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Organic cotton white t-shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWrzWTOHVFuntIv9TgbnNuvrqVfeww2eMJcJcCa-hP55vmJ9YbmX4mTKGReJZKO67siISqmi4jBV4dcOUrm7JKu9k_HkBwzdwoSedWAlHdJVEfIYyVSYqTV5i021tCsf8L58bm-8TLsKPqxT3qF-1gg6E_svNyf20WNijX2Ed7kouIe8qYPLGKNFP2JvFTif7dE9W2xCDMdPas6zGGgk1mWkgsYoUn8ksV7Fd69lqbQps_fUNNKG_zSwk-UO5YXrnP-jR5uXo3Wks1"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Essential Cotton Tee</p>
+<p class="text-sm text-slate-500">Size: M | Color: White</p>
+<p class="text-xs text-primary font-medium mt-1">SKU: DR-44502-S</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-medium text-slate-600">$45.00</td>
+<td class="px-6 py-5">
+<div class="flex items-center border border-primary/10 rounded-lg w-fit bg-background-light/50 overflow-hidden">
+<button class="p-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="px-4 font-bold text-sm">1</span>
+<button class="p-2 hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">$45.00</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-4 px-6 border border-dashed border-primary/30 rounded-xl flex items-center justify-center gap-2 text-primary font-bold hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">add_box</span>
+                            Quick Add Item (SKU)
+                        </button>
+<button class="flex-1 py-4 px-6 border border-dashed border-primary/30 rounded-xl flex items-center justify-center gap-2 text-primary font-bold hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">loyalty</span>
+                            Attach Customer Loyalty Card
+                        </button>
+</div>
+</div>
+<!-- Sidebar Summary Section -->
+<aside class="w-96 flex flex-col gap-6">
+<!-- Customer Widget -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-primary/5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-slate-900 dark:text-white">Customer</h3>
+<button class="text-xs font-bold text-primary hover:underline">Change</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<div>
+<p class="font-bold text-sm">Marcus Thompson</p>
+<p class="text-xs text-slate-500">m.thompson@email.com</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-xs text-yellow-500">star</span>
+<span class="text-[10px] font-bold text-slate-400">GOLD MEMBER • 1,240 pts</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary -->
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-primary/5 shadow-sm flex flex-col gap-6">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white">Order Summary</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500">Subtotal (4 items)</span>
+<span class="font-bold">$534.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500">Shipping Estimate</span>
+<span class="text-green-600 font-bold uppercase text-[10px] tracking-widest">Calculated at Checkout</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500">Tax (Sales 8.5%)</span>
+<span class="font-bold">$45.39</span>
+</div>
+<div class="pt-4 border-t border-primary/5">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Promo Code</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm px-4 focus:ring-1 focus:ring-primary" placeholder="Enter code" type="text"/>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm font-bold hover:bg-slate-200 transition-colors">Apply</button>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-primary/5 flex justify-between items-center">
+<span class="text-lg font-bold">Total Amount</span>
+<span class="text-2xl font-black text-primary">$579.39</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-4 bg-primary text-white rounded-xl font-bold text-lg shadow-xl shadow-primary/30 hover:bg-primary/90 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">payments</span>
+                                Proceed to Payment
+                            </button>
+<button class="w-full py-4 bg-background-light dark:bg-slate-800 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">pause_circle</span>
+                                Suspend Order
+                            </button>
+</div>
+</div>
+<!-- Receipt Options -->
+<div class="bg-primary/5 rounded-xl p-4 border border-primary/10">
+<p class="text-xs font-bold text-primary mb-3 uppercase tracking-widest">Receipt Preference</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-white dark:bg-slate-900 p-2 rounded-lg border border-primary/20 flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm">print</span>
+<span class="text-[10px] font-bold">Paper</span>
+</button>
+<button class="flex-1 bg-white dark:bg-slate-900 p-2 rounded-lg border border-primary/20 flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm">mail</span>
+<span class="text-[10px] font-bold">Email</span>
+</button>
+<button class="flex-1 bg-white dark:bg-slate-900 p-2 rounded-lg border border-primary/20 flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm">smartphone</span>
+<span class="text-[10px] font-bold">SMS</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

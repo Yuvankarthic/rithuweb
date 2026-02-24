@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Drapora POS Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#006c75",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0f2223",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen overflow-hidden p-4 gap-4">
+<!-- Left Sidebar -->
+<aside class="w-64 bg-primary/10 dark:bg-primary/5 rounded-xl flex flex-col p-6 shrink-0 border border-primary/10">
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-primary size-10 rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<h1 class="text-xl font-bold text-primary tracking-tight">Drapora</h1>
+</div>
+<nav class="flex-1 flex flex-col gap-6 overflow-y-auto">
+<div class="flex flex-col gap-1">
+<p class="text-xs font-semibold text-primary/60 px-3 mb-2 uppercase tracking-wider">Dashboard</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-white shadow-lg shadow-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/70">account_balance_wallet</span>
+<span class="text-sm font-medium">Transactions</span>
+</div>
+<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">analytics</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-xs font-semibold text-primary/60 px-3 mb-2 uppercase tracking-wider">Inventory</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">inventory_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">category</span>
+<span class="text-sm font-medium">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">sell</span>
+<span class="text-sm font-medium">Promos</span>
+</a>
+</div>
+<div class="mt-auto pt-6 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-primary/5 transition-colors" href="#">
+<span class="material-symbols-outlined text-primary/70">extension</span>
+<span class="text-sm font-medium">Integrations</span>
+</a>
+</div>
+</nav>
+<div class="mt-6 pt-6 border-t border-primary/20 flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="User avatar profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXsHrSmpT9J0ozV7Sq_-6IUisBLyRVa4R_nUM5wFULvNwdVphONkc3vtnliEOC7gbDxwulL69mGVjpDiIltdwDKt43eGatXpr3RsCZOuoZ62-gn1kbC6uM-qlS0JeryN4ggdR43uTPgGK02TykKqatyoZQvbsXoeupv3l-TapNGQr1uckChJsM8r7ycCdhTZ5QuO7hVWdQGMGF_A2Z0hzZGgaFra8FDhKDT_JDmRp5u6pGL0RaS8XMuO75DtU4BzE0r1LOuVs-SBwX')"></div>
+<div class="flex flex-col overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Rogers</p>
+<p class="text-xs text-primary/60 truncate">Store Manager</p>
+</div>
+</div>
+</aside>
+<!-- Center Area -->
+<main class="flex-1 overflow-y-auto flex flex-col gap-6">
+<!-- Top Nav -->
+<header class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-sm font-medium">
+<span class="text-slate-400">Menu</span>
+<span class="text-slate-400">/</span>
+<span class="text-primary">Orders</span>
+</div>
+<div class="flex-1 max-w-xl relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-white dark:bg-slate-800 border-none rounded-full py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 text-sm shadow-sm" placeholder="Search for products, codes, etc..." type="text"/>
+</div>
+<button class="bg-white dark:bg-slate-800 p-3 rounded-full shadow-sm hover:shadow-md transition-all text-primary">
+<span class="material-symbols-outlined">barcode_scanner</span>
+</button>
+</header>
+<!-- Filters -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-6 py-2.5 rounded-full bg-primary text-white text-sm font-medium shadow-md">All Products</button>
+<button class="px-6 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-100 dark:border-slate-700 hover:bg-primary/5">Men</button>
+<button class="px-6 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-100 dark:border-slate-700 hover:bg-primary/5">Women</button>
+<button class="px-6 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-100 dark:border-slate-700 hover:bg-primary/5">Kids</button>
+<button class="px-6 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-100 dark:border-slate-700 hover:bg-primary/5">Accessories</button>
+<button class="px-6 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium border border-slate-100 dark:border-slate-700 hover:bg-primary/5">Sale</button>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-50 dark:border-slate-700 flex flex-col group">
+<div class="relative w-full aspect-square rounded-lg bg-slate-100 dark:bg-slate-900 overflow-hidden mb-4">
+<div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full z-10">NEW</div>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-yellow-500 !text-xs">star</span> 4.8
+                        </div>
+<img alt="Summer dress" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Floral summer dress for women" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYDYj94WoywDcbzKSvXYamIz5LdTNvDRUBZg1R4rGV0tNYiG4Q_8GWdYNeAjwxCGu-JcoorAvhF9uQuAvnvVP6v_QehkXsipB-IElmCcoIA_Qi9tt46Vd4123DgK2yAVRuBtW2sO2y8fWx-upjEwkleUCKRLdMcoRfNi3nCN52U96JaC8MRTzZAF9NlVLbZiq29A8GZROzgB_DSvlq4G2AI-m5ZHSh9BUZmRdZv9hFpRH_s28GdhEJ-q9IZuTHDEFUqZFt13D5yELP"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 text-base">Floral Summer Dress</h3>
+<div class="flex gap-1.5 mb-2">
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">XS</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">S</button>
+<button class="size-7 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">M</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">L</button>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-bold text-primary">₹2,899</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-full transition-all">
+<span class="material-symbols-outlined !text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-50 dark:border-slate-700 flex flex-col group">
+<div class="relative w-full aspect-square rounded-lg bg-slate-100 dark:bg-slate-900 overflow-hidden mb-4">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-yellow-500 !text-xs">star</span> 4.5
+                        </div>
+<img alt="White Tee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Classic white cotton t-shirt for men" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM53_evdZ4aZqQmGj6Jm4IOoSVAnNhiIlil0IQPidTSvSGEppUX1dakNioJ1CUzhnGdX8p7Yoj683dmJhavFqbBFtSOfNbuTo6bmIjlaKbR_oueN5B-jnW64FqxT4_q6XDY6mdFiAKyZdrIARWI2zI7W7E8y72heqe4PE4BlbnH0UkQ_ruuanbJzTzeaJeA8Ikt8zm6znlt-NwiQ0rC0Vw13BpcGBYsN6gRl8uio-RqZS6o3uzEI0kueLBBg0RF9MWPyeotNod6e7v"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 text-base">Classic White Tee</h3>
+<div class="flex gap-1.5 mb-2">
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">S</button>
+<button class="size-7 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">M</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">L</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">XL</button>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-bold text-primary">₹1,299</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-full transition-all">
+<span class="material-symbols-outlined !text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-50 dark:border-slate-700 flex flex-col group">
+<div class="relative w-full aspect-square rounded-lg bg-slate-100 dark:bg-slate-900 overflow-hidden mb-4">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-yellow-500 !text-xs">star</span> 4.7
+                        </div>
+<img alt="Leather Boots" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Brown leather chelsea boots for men" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR9GgytDu6eNznqsq9r4hH4AJn5worBFBrk4NldnH6TzLb8KsQHhhoh2Pgcc-m-rJI2U_sJfSeZ_BSEtUBGkH4z8Zg_u2dCt2w9rem9ibWBCke8XJ2BCT7UgYwzPEozWq0kLJe8WFH5HYrUGS_jXa264tV6ysDWYaQH1zdxlUi5m_Mme35eDuaWeSha50Fz-pNk8dIYb6lKcTne8JTGaS3vbIQsPnPjorKyrcDeFi3lssEjfP7ip7XkDwnwBxzG6L4qSANQbbaNcKj"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 text-base">Leather Chelsea Boots</h3>
+<div class="flex gap-1.5 mb-2">
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">8</button>
+<button class="size-7 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">9</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">10</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">11</button>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-bold text-primary">₹5,999</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-full transition-all">
+<span class="material-symbols-outlined !text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-50 dark:border-slate-700 flex flex-col group">
+<div class="relative w-full aspect-square rounded-lg bg-slate-100 dark:bg-slate-900 overflow-hidden mb-4">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm px-2 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-yellow-500 !text-xs">star</span> 4.3
+                        </div>
+<img alt="Denim" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Slim fit blue denim jeans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDbGlv0_ERH4KUy2qSMk71vGtWP7mpkOkLOPZ3JeSHUBhQEPjijVOxhqGyuWQPGnOValaKM3VVMLu5cBLrMAUGnE3NQ37DNmmHpcw99F9y6hMLfzTdwPseNT2v7KF0roaiR4raaMTiU80_7tcIik0x46BmtvWCvYVzydmCg2704Va6-us7V8e9Dl5Co5KY721FLEBRpAda1mqFa_IdVOBFU1dJToCXL8WPdDAKzcynYHkwMcQktPbdQd7ov_JnRUfu7v3skPuBNh32"/>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<h3 class="font-bold text-slate-800 dark:text-slate-100 text-base">Slim Fit Denim</h3>
+<div class="flex gap-1.5 mb-2">
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">30</button>
+<button class="size-7 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">32</button>
+<button class="size-7 rounded-full border border-slate-200 dark:border-slate-600 text-[10px] flex items-center justify-center font-bold hover:bg-primary hover:text-white transition-colors">34</button>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-bold text-primary">₹3,499</span>
+<button class="bg-primary/10 hover:bg-primary text-primary hover:text-white p-2 rounded-full transition-all">
+<span class="material-symbols-outlined !text-lg">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Panel (Cart) -->
+<aside class="w-96 bg-white dark:bg-slate-900 rounded-xl flex flex-col shadow-xl border border-slate-100 dark:border-slate-800 shrink-0">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold">Cart Details</h2>
+<span class="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full">3 Items</span>
+</div>
+<!-- Customer Section -->
+<div class="bg-background-light dark:bg-slate-800/50 p-4 rounded-xl border border-primary/10">
+<div class="flex items-center gap-3 mb-2">
+<div class="bg-primary/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary !text-xl">person</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium">Customer Information</p>
+<p class="text-sm font-bold">Walking Customer</p>
+</div>
+<button class="ml-auto text-primary">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Cart Items -->
+<div class="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+<div class="flex gap-4">
+<div class="size-16 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small preview of floral dress" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSOidAEc89uTlDN7naZB86-XiCG3c5QFTChimBrOvUcG4QAmre_0ocPWjgaYp48kAChgiPsBKoJE72aIcuSeOrlXRxfy5hrgKphHkl5ZsTrH8SbrN2FkdVoBWBFNlgN44RGmwrI6V-RnqDtNcU-69sELIDZcbhYstwIGXxUA-cs3HhAUbJZ2DB4mS7LJfIrexGRtAAhq-ldwD1cfCNjreG_qKOs5M8F5HnljDhlzROoTDH6-lnV7Yep8307hRucxjtyuDOk3poInd4"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold truncate">Floral Summer Dress</h4>
+<p class="text-xs text-slate-500">Size: M | INR 2,899</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<button class="size-6 rounded border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50">
+<span class="material-symbols-outlined !text-xs">remove</span>
+</button>
+<span class="text-sm font-bold">1</span>
+<button class="size-6 rounded bg-primary text-white flex items-center justify-center">
+<span class="material-symbols-outlined !text-xs">add</span>
+</button>
+</div>
+<span class="text-sm font-bold">₹2,899</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-16 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small preview of white tee" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlU2Yu0baDqWSLpCo2AFiwtXeJ0mpSEqqDB145ZEGs9CvPMjBolmyXX7QxppBVdGxhYsCVKi1yWSNBoHwTMAtL5kZYUg1U43f9NGXCqeySkG2sL8oFMnRdAZjptkmvVDsbiiAoA7JgNHgbOPLen4JOZbDb2UURtWKggJw8u98tjr0ICP_AImzdF8LHxxlSbh3IexPo8LJDu2QdjjwCwZoWQp_ZS5nEIWI7HGwS800HDrJrKG--rVK65LtKxuWeuK2aWompVoFAoHl9"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-bold truncate">Classic White Tee</h4>
+<p class="text-xs text-slate-500">Size: M | INR 1,299</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<button class="size-6 rounded border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined !text-xs">remove</span>
+</button>
+<span class="text-sm font-bold">2</span>
+<button class="size-6 rounded bg-primary text-white flex items-center justify-center">
+<span class="material-symbols-outlined !text-xs">add</span>
+</button>
+</div>
+<span class="text-sm font-bold">₹2,598</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary -->
+<div class="p-6 bg-slate-50 dark:bg-slate-800/80 rounded-t-xl mt-auto">
+<div class="relative mb-6">
+<input class="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg py-2 pl-4 pr-20 text-sm focus:ring-1 focus:ring-primary outline-none" placeholder="Promo code" type="text"/>
+<button class="absolute right-1 top-1 bottom-1 px-4 bg-primary text-white text-xs font-bold rounded-md">Apply</button>
+</div>
+<div class="flex flex-col gap-2 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Subtotal</span>
+<span class="font-bold">₹5,497</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Discount (10%)</span>
+<span class="font-bold text-green-600">-₹549</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Tax (GST 18%)</span>
+<span class="font-bold">₹890</span>
+</div>
+<div class="flex justify-between text-lg font-bold pt-2 border-t border-slate-200 dark:border-slate-600 mt-2">
+<span>Total Payable</span>
+<span class="text-primary">₹5,838</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/30 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+<span>Proceed Payment</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</aside>
+</div>
+</body></html>
