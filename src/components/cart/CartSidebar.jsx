@@ -32,7 +32,7 @@ export default function CartSidebar() {
             />
 
             {/* Sidebar */}
-            <div className="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 flex flex-col shadow-2xl animate-[slideIn_0.3s_ease-out]"
+            <div className="fixed top-0 right-0 h-full w-full sm:max-w-md bg-white z-50 flex flex-col shadow-2xl"
                 style={{ animation: 'slideIn 0.3s ease-out' }}
             >
                 {/* Header */}

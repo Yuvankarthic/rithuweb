@@ -156,7 +156,7 @@ export default function ProductDetail() {
                     <div className="flex gap-3">
                         <button
                             onClick={handleAddToCart}
-                            className={`flex-1 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 ${added
+                            className={`flex-1 py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 touch-manipulation ${added
                                 ? 'bg-green-500 text-white'
                                 : 'bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/30'
                                 }`}
@@ -164,11 +164,11 @@ export default function ProductDetail() {
                             <span className="material-symbols-outlined">
                                 {added ? 'check_circle' : 'shopping_cart'}
                             </span>
-                            {added ? 'Added to Cart!' : 'Add to Cart'}
+                            {added ? 'Added!' : 'Add to Cart'}
                         </button>
                         <button
                             onClick={handleBuyNow}
-                            className="flex-1 py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm hover:bg-slate-800 transition-colors"
+                            className="flex-1 py-4 bg-slate-900 text-white rounded-2xl font-bold text-sm hover:bg-slate-800 transition-colors touch-manipulation"
                         >
                             Buy Now
                         </button>

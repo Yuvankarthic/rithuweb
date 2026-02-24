@@ -58,12 +58,12 @@ export default function ProductCard({ product }) {
                 </button>
 
                 {/* Quick Add */}
-                <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 sm:translate-y-full transition-transform duration-300 md:group-hover:translate-y-0 lg:translate-y-full lg:group-hover:translate-y-0">
                     <button
                         onClick={handleQuickAdd}
-                        className={`w-full py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 ${added
-                                ? 'bg-green-500 text-white'
-                                : 'bg-white/95 backdrop-blur text-primary hover:bg-primary hover:text-white shadow-lg'
+                        className={`w-full py-2.5 rounded-xl text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 touch-manipulation ${added
+                            ? 'bg-green-500 text-white'
+                            : 'bg-white/95 backdrop-blur text-primary hover:bg-primary hover:text-white shadow-lg'
                             }`}
                     >
                         <span className="material-symbols-outlined text-base">
@@ -72,6 +72,16 @@ export default function ProductCard({ product }) {
                         {added ? 'Added!' : 'Quick Add'}
                     </button>
                 </div>
+                {/* Mobile Quick Add (Visible on small screens always or easily touchable) */}
+                <button
+                    onClick={handleQuickAdd}
+                    className="absolute bottom-3 right-3 sm:hidden w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform"
+                    aria-label="Quick add to cart"
+                >
+                    <span className="material-symbols-outlined text-lg">
+                        {added ? 'check_circle' : 'add_shopping_cart'}
+                    </span>
+                </button>
             </div>
 
             {/* Info */}
